@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestión de fichas de mantenimiento</title>
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="w"><h1>GESTIÓN DE FICHAS DE MANTENIMIENTO</h1>
+<p>Sistema de clasificación, seguimiento y organización de las actividades de mantenimiento del Salón del Reino.</p>
+<span class="tot">Total de fichas: <span id="tot">47</span></span></div></header>
+<main>
+<section id="gh"><h2>Conexión con GitHub</h2><div class="card"><p id="ghS" style="margin-top:0"></p><div class="bar"><input id="ghW" placeholder="Tu nombre (queda en cada cambio)"><input id="ghT" type="password" placeholder="Token de GitHub (solo se guarda en este navegador)"></div><div class="act" style="margin-top:0"><button id="ghSave">Guardar conexión</button><button id="ghSync" class="s">↻ Sincronizar</button><button id="ghOut" class="g">Quitar token</button></div></div></section>
+<section id="resumen"><h2>Panel de resumen general</h2>
+<div class="g3"><div class="k a" data-f="A"><span>⚠ Prioridad alta</span><b id="nA"></b><span id="pA"></span></div>
+<div class="k m" data-f="M"><span>◷ Prioridad media</span><b id="nM"></b><span id="pM"></span></div>
+<div class="k b" data-f="B"><span>✓ Prioridad baja</span><b id="nB"></b><span id="pB"></span></div></div>
+<div class="pr"><div>Fichas registradas<b id="iR"></b></div><div>Fichas clasificadas (aprobadas)<b id="iC"></b></div><div>Pendientes de evaluación<b id="iE"></b></div><div>Pendientes de carga<b id="iL"></b></div><div>Pendientes de actualización<b id="iU"></b></div></div>
+<p style="color:var(--mu);font-size:13px">Todas las prioridades son <b>propuestas</b> hasta que una persona las apruebe dentro de cada ficha.</p></section>
+<section id="buscar"><h2>Buscador y filtros</h2><div class="bar"><input id="q" type="search" placeholder="Buscar por número, nombre, tipo, categoría o complejidad"><select id="flt"><option value="all">Todas las fichas</option><option value="A">Prioridad alta</option><option value="M">Prioridad media</option><option value="B">Prioridad baja</option><option value="E">Pendientes de evaluación</option><option value="U">Pendientes de actualización</option></select></div><p id="cnt" style="color:var(--mu)"></p></section>
+<section id="fichas"><h2>Fichas de prioridad alta</h2><div class="cards" id="LA"></div>
+<h2 style="margin-top:28px">Fichas de prioridad media</h2><div class="cards" id="LM"></div>
+<h2 style="margin-top:28px">Fichas de prioridad baja</h2><div class="cards" id="LB"></div>
+<div id="LNsec" style="display:none"><h2 style="margin-top:28px">Documentos pendientes de evaluación manual</h2><div class="cards" id="LN"></div></div></section>
+<section id="cargar"><h2>Cargar fichas de mantenimiento<span class="sp" id="sp">⏳ Procesando…</span></h2>
+<div class="bar"><input id="ldr" placeholder="Tu nombre (queda registrado en cada carga o actualización)"></div><div class="dz" id="dz"><p><b>Arrastra aquí tus fichas</b> (PDF o DOCX) o</p><button id="pick">Seleccionar archivos</button><input id="fi" type="file" accept=".pdf,.docx" multiple hidden></div><div class="res" id="res"></div></section>
+<section id="actualizar"><h2>Actualizar fichas</h2><div class="card"><p style="margin-top:0">Busca una ficha para reemplazar su archivo, renombrarlo o cambiar título, prioridad, complejidad y observaciones.</p><div class="bar"><select id="selU" style="flex:1 1 280px"></select><button id="goU" class="o">ACTUALIZAR FICHAS</button></div></div></section>
+<section id="obs"><h2>Observaciones generales por categoría</h2><div class="g3" id="og"></div></section>
+<section id="descargas"><h2>Descargar documentos</h2><div class="card"><div class="dl"><button data-z="all">Todas (ZIP)</button><button data-z="A" class="o">Prioridad alta (ZIP)</button><button data-z="M">Prioridad media (ZIP)</button><button data-z="B" class="g">Prioridad baja (ZIP)</button><button id="rep" class="s">DESCARGAR REPORTE GENERAL</button></div><p style="color:var(--mu);font-size:13px;margin-bottom:0">Para descargar una ficha individual ábrela y usa el botón «Descargar».</p></div></section>
+</main>
+<div class="mo" id="mo"><div class="mb" id="mb"></div></div><div class="mo" id="cf" style="z-index:80"><div class="mb" style="max-width:420px;margin-top:20vh"><p id="cm"></p><div class="act"><button id="cy" class="o">Confirmar</button><button id="cn" class="g">Cancelar</button></div></div></div><div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="github.js"></script>
+<script src="script.js"></script></body></html>
